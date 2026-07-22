@@ -14,12 +14,11 @@ import pandas as pd
 import glob
 import os
 
-# ---- CONFIG ----
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
+from paths import DATA_PROCESSED
 
-INPUT_DIR = os.path.join(PROJECT_ROOT, "data", "processed")
-OUTPUT_FILE = os.path.join(PROJECT_ROOT, "data", "processed", "Capital_Region_All_Years.csv")
+# ---- CONFIG ----
+INPUT_DIR = DATA_PROCESSED
+OUTPUT_FILE = os.path.join(DATA_PROCESSED, "Capital_Region_All_Years.csv")
 ENCODING = "latin1"
 
 # Update this list if the Capital Region's known reporting communities change

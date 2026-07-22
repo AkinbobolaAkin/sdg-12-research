@@ -39,11 +39,11 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import os
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
-OUTPUT_DIR = os.path.join(PROJECT_ROOT, "outputs", "charts")
-DATA_DIR = os.path.join(PROJECT_ROOT, "data", "processed")
-DEEP_DIVE_OUTPUT_DIR = os.path.join(DATA_DIR, "facility_deep_dives")
+from paths import DATA_PROCESSED, FACILITY_DEEP_DIVES, OUTPUTS_CHARTS
+
+OUTPUT_DIR = OUTPUTS_CHARTS
+DATA_DIR = DATA_PROCESSED
+DEEP_DIVE_OUTPUT_DIR = FACILITY_DEEP_DIVES
 
 SRC = os.path.join(DATA_DIR, "Capital_Region_Normalized.csv")
 NPRI_ID_COL = "ID INRP / NPRI ID"

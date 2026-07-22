@@ -21,10 +21,10 @@ import os
 import pandas as pd
 import matplotlib.pyplot as plt
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
-DATA_DIR = os.path.join(PROJECT_ROOT, "data", "processed")
-OUTPUT_DIR = os.path.join(PROJECT_ROOT, "outputs", "charts")
+from paths import DATA_PROCESSED, OUTPUTS_CHARTS
+
+DATA_DIR = DATA_PROCESSED
+OUTPUT_DIR = OUTPUTS_CHARTS
 
 SRC = os.path.join(DATA_DIR, "Capital_Region_Normalized.csv")
 OUTPUT_PLOT = os.path.join(OUTPUT_DIR, "nackawic_small_multiples.png")

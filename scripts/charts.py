@@ -21,10 +21,9 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import os
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
+from paths import DATA_PROCESSED, OUTPUTS_CHARTS
 
-SRC =  os.path.join(PROJECT_ROOT, "data", "processed", "Facility_Summary.csv")
+SRC = os.path.join(DATA_PROCESSED, "Facility_Summary.csv")
 
 plt.rcParams.update({
     "font.size": 10,
@@ -64,9 +63,8 @@ def facility_comparison_chart(df):
               "treatment transfers, and recycling transfers. Dioxins/furans (measured in toxic equivalency, not mass) are\n"
               "reported separately and not included here. Reported release quantity does not indicate exposure or health outcome.",
               fontsize=6.5, color="#666666")
-    os.makedirs(os.path.join(PROJECT_ROOT, "outputs", "charts"), exist_ok=True)
     fig.tight_layout()
-    fig.savefig(os.path.join(PROJECT_ROOT, "outputs", "charts", "facility_comparison_log.png"), dpi=200, bbox_inches="tight")
+    fig.savefig(os.path.join(OUTPUTS_CHARTS, "facility_comparison_log.png"), dpi=200, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -97,9 +95,8 @@ def yearly_trend_chart(df):
               "Fredericton Region Landfill began NPRI reporting in 2024 only; earlier years reflect no reporting obligation, not zero activity.\n"
               "Reported release quantity does not indicate exposure or health outcome.",
               fontsize=6.5, color="#666666")
-    os.makedirs(os.path.join(PROJECT_ROOT, "outputs", "charts"), exist_ok=True)
     fig.tight_layout()
-    fig.savefig(os.path.join(PROJECT_ROOT, "outputs", "charts", "yearly_trend.png"), dpi=200, bbox_inches="tight")
+    fig.savefig(os.path.join(OUTPUTS_CHARTS, "yearly_trend.png"), dpi=200, bbox_inches="tight")
     plt.close(fig)
 
 

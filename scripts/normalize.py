@@ -27,10 +27,9 @@ Nothing is deleted or dropped. This script only adds normalized columns.
 import os
 import pandas as pd
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
-DATA_DIR = os.path.join(PROJECT_ROOT, "data", "processed")
+from paths import DATA_PROCESSED
 
+DATA_DIR = DATA_PROCESSED
 SRC = os.path.join(DATA_DIR, "Capital_Region_All_Years.csv")
 OUT = os.path.join(DATA_DIR, "Capital_Region_Normalized.csv")
 

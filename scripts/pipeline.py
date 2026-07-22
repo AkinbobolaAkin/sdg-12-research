@@ -12,11 +12,11 @@ import pandas as pd
 import glob
 import os
 
+from paths import DATA_RAW, DATA_PROCESSED
+
 # ---- CONFIG ----
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
-RAW_DIR = os.path.join(PROJECT_ROOT, "data", "raw")          # folder containing raw yearly CSVs
-OUTPUT_DIR = os.path.join(PROJECT_ROOT, "data", "processed")       # where to save NB_<year>.csv files
+RAW_DIR = DATA_RAW          # folder containing raw yearly CSVs
+OUTPUT_DIR = DATA_PROCESSED       # where to save NB_<year>.csv files
 ENCODING = "latin1"
 PROVINCE_TARGET = "NB"             # value to match in the province column
 
