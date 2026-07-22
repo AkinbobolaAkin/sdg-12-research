@@ -16,10 +16,15 @@ Nackawic Mill's company-name change in 2021) -- used for display only, not
 as a grouping key.
 """
 
+import os
 import pandas as pd
 
-SRC = "NPRI_DATASETS/Capital_Region_Normalized.csv"
-OUT = "NPRI_DATASETS/Facility_Summary.csv"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
+DATA_DIR = os.path.join(PROJECT_ROOT, "data", "processed")
+
+SRC = os.path.join(DATA_DIR, "Capital_Region_Normalized.csv")
+OUT = os.path.join(DATA_DIR, "Facility_Summary.csv")
 
 NPRI_ID_COL = "ID INRP / NPRI ID"
 FACILITY_COL = "Nom de l'installation / Facility Name"

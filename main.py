@@ -1,31 +1,72 @@
-import pandas as pd
-import glob
+"""
+main.py — Orchestrator for the SDG12 / NPRI Capital Region pipeline.
 
-CAPITAL_REGION_CITIES = ["FREDERICTON", "OROMOCTO", "LINCOLN", "NACKAWIC"]
+Runs every stage in order, from raw NPRI downloads to final analysis
+outputs. Each stage is a separate script in scripts/ — this file just
+calls them in the correct sequence so the whole pipeline can be rebuilt
+from scratch.
 
-files = glob.glob("NPRI_DATASETS/NB_*.csv")
+Usage:
+    python main.py                # run everything
+    python main.py --from 04      # resume from a specific stage (optional, see below)
+"""
 
-all_rows = []
+import subprocess
+import sys
 
-for f in files:
-    df = pd.read_csv(f, encoding='latin1', low_memory=False)
-    city_col = [c for c in df.columns if "Ville" in c or "City" in c][0]
+# Ordered list of (stage_id, script_path, description)
+# Order reflects data dependencies, not just topic grouping:
+#   - normalize.py must follow the two filter stages (it reads their output).
+#   - facility_summary.py must run BEFORE regional_trend.py and charts.py,
+#     since both of those read Facility_Summary.csv, which facility_summary.py
+#     produces. (Previously regional_trend.py was scheduled at 04, ahead of
+#     facility_summary.py at 05 -- that would fail looking for a file that
+#     didn't exist yet.)
+#   - facility_deep_dive.py, nackawic_substance_categories.py, and
+#     nackawic_small_multiples.py only depend on Capital_Region_Normalized.csv
+#     (stage 03), so they can run any time after that -- placed last since
+#     they're the most granular/detailed outputs.
+STAGES = [
+    ("01", "scripts/pipeline.py",                       "Filter raw NPRI data to New Brunswick"),
+    ("02", "scripts/capital_region_filter.py",           "Filter NB data to Capital Region cities"),
+    ("03", "scripts/normalize.py",                        "Normalize units to kg, dedupe by NPRI ID"),
+    ("04", "scripts/facility_summary.py",                 "Facility x year summary table"),
+    ("05", "scripts/charts.py",                            "Stage 2: cross-facility comparison charts"),
+    ("06", "scripts/regional_trend.py",                   "Stage 3: regional trend, with/without Nackawic"),
+    ("07", "scripts/facility_deep_dive.py",               "Per-facility detailed breakdown"),
+    ("08", "scripts/nackawic_substance_categories.py",    "Nackawic Mill: substances grouped by category"),
+    ("09", "scripts/nackawic_small_multiples.py",         "Nackawic Mill: 5-year trend charts, key substances"),
+]
 
-    cr_df = df[df[city_col].isin(CAPITAL_REGION_CITIES)]
-    all_rows.append(cr_df)
 
-    print(f"{f}: {len(cr_df)} Capital Region rows")
+def run_stage(stage_id, script_path, description):
+    print(f"\n{'='*60}")
+    print(f"Stage {stage_id}: {description}")
+    print(f"Running {script_path}...")
+    print("=" * 60)
+    result = subprocess.run([sys.executable, script_path])
+    if result.returncode != 0:
+        print(f"\nSTAGE {stage_id} FAILED ({script_path}). Stopping pipeline.")
+        sys.exit(1)
 
-combined = pd.concat(all_rows, ignore_index=True)
-combined.to_csv("NPRI_DATASETS/Capital_Region_All_Years.csv", index=False, encoding='latin1')
 
-print(f"\nTotal Capital Region rows across all years: {len(combined)}")
+def main():
+    start_from = None
+    if "--from" in sys.argv:
+        idx = sys.argv.index("--from")
+        start_from = sys.argv[idx + 1]
 
-# Show distinct facilities (not just rows, since one facility has many substance rows)
-facility_col = [c for c in combined.columns if "Nom de l'installation" in c or "Facility" in c][0]
-company_col = [c for c in combined.columns if "Entreprise" in c or "Company" in c][0]
-city_col = [c for c in combined.columns if "Ville" in c or "City" in c][0]
+    started = start_from is None
+    for stage_id, script_path, description in STAGES:
+        if not started:
+            if stage_id == start_from:
+                started = True
+            else:
+                continue
+        run_stage(stage_id, script_path, description)
 
-distinct_facilities = combined[[facility_col, company_col, city_col]].drop_duplicates()
-print(f"\nDistinct facilities found: {len(distinct_facilities)}\n")
-print(distinct_facilities.to_string(index=False))
+    print("\nPipeline complete.")
+
+
+if __name__ == "__main__":
+    main()

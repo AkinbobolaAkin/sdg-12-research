@@ -24,10 +24,15 @@ capital_region_filter.py) and produces Capital_Region_Normalized.csv with:
 Nothing is deleted or dropped. This script only adds normalized columns.
 """
 
+import os
 import pandas as pd
 
-SRC = "NPRI_DATASETS/Capital_Region_All_Years.csv"
-OUT = "NPRI_DATASETS/Capital_Region_Normalized.csv"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
+DATA_DIR = os.path.join(PROJECT_ROOT, "data", "processed")
+
+SRC = os.path.join(DATA_DIR, "Capital_Region_All_Years.csv")
+OUT = os.path.join(DATA_DIR, "Capital_Region_Normalized.csv")
 
 UNITS_COL = "Unités / Units"
 NPRI_ID_COL = "ID INRP / NPRI ID"

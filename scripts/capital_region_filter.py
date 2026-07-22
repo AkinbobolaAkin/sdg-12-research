@@ -15,8 +15,11 @@ import glob
 import os
 
 # ---- CONFIG ----
-INPUT_DIR = "NPRI_DATASETS"
-OUTPUT_FILE = "NPRI_DATASETS/Capital_Region_All_Years.csv"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
+
+INPUT_DIR = os.path.join(PROJECT_ROOT, "data", "processed")
+OUTPUT_FILE = os.path.join(PROJECT_ROOT, "data", "processed", "Capital_Region_All_Years.csv")
 ENCODING = "latin1"
 
 # Update this list if the Capital Region's known reporting communities change

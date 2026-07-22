@@ -13,8 +13,10 @@ import glob
 import os
 
 # ---- CONFIG ----
-RAW_DIR = "NPRI_DATASETS"          # folder containing raw yearly CSVs
-OUTPUT_DIR = "NPRI_DATASETS"       # where to save NB_<year>.csv files
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
+RAW_DIR = os.path.join(PROJECT_ROOT, "data", "raw")          # folder containing raw yearly CSVs
+OUTPUT_DIR = os.path.join(PROJECT_ROOT, "data", "processed")       # where to save NB_<year>.csv files
 ENCODING = "latin1"
 PROVINCE_TARGET = "NB"             # value to match in the province column
 
@@ -51,6 +53,7 @@ def process_file(filepath):
     df[city_col] = df[city_col].astype(str).str.strip().str.upper()
 
     # --- Save ---
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
     out_path = os.path.join(OUTPUT_DIR, f"NB_{year_label}.csv")
     df.to_csv(out_path, index=False, encoding=ENCODING)
     print(f"  -> {len(df)} rows saved to {out_path}")

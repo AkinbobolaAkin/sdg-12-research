@@ -1,0 +1,55 @@
+Category,Nom de substance (Anglais) / Substance Name (English),Environmental_Releases_kg
+Ammonia,Ammonia (total),1064661.3
+Criteria air contaminants,Carbon monoxide,4663877.800000001
+Criteria air contaminants,Sulphur dioxide,3748237.8
+Criteria air contaminants,Nitrogen oxides (expressed as nitrogen dioxide),3014556.1
+Criteria air contaminants,Total particulate matter,818828.5
+Criteria air contaminants,Total reduced sulphur (expressed as hydrogen sulphide),694045.0
+Criteria air contaminants,PM10 - Particulate Matter <= 10 Micrometers,503292.8
+Criteria air contaminants,PM2.5 - Particulate Matter <= 2.5 Micrometers,343112.6
+Criteria air contaminants,Hydrogen sulphide,160378.6
+Heavy metals,Manganese (and its compounds),65566.26
+Heavy metals,Zinc (and its compounds),5801.799999999999
+Heavy metals,Arsenic (and its compounds),309.3781
+Heavy metals,Lead (and its compounds),241.06490000000002
+Heavy metals,Cadmium (and its compounds),89.6051
+Heavy metals,Hexavalent chromium (and its compounds),79.08350000000002
+Heavy metals,Cobalt (and its compounds),32.955600000000004
+Heavy metals,Mercury (and its compounds),13.5224
+Other,Phosphorus (total),136783.3
+Other,Hydrochloric acid,88908.5
+Other,Sulphuric acid,40557.8
+Other,"Cresol (all isomers, and their salts)",32749.800000000003
+Other,Chloromethane,28817.5
+Other,Isopropyl alcohol,22320.4
+Other,Chlorine dioxide,17691.0
+Other,Chlorine,10629.400000000001
+PAHs,Acenaphthylene,8710.4263
+PAHs,Phenanthrene,1811.2627
+PAHs,Acenaphthene,586.1674
+PAHs,Fluoranthene,234.0352
+PAHs,Pyrene,137.2409
+PAHs,Fluorene,90.5689
+PAHs,Anthracene,23.6387
+PAHs,Benz[a]anthracene,19.2742
+PAHs,Benzo[a]pyrene,3.02
+PAHs,Chrysene,2.5065
+PAHs,Benzo[b]fluoranthene,1.0033
+VOCs,Speciated VOC - Methanol,436192.0
+VOCs,Methanol,405176.7
+VOCs,Volatile Organic Compounds (VOCs),272782.19999999995
+VOCs,Volatile Organic Compounds (Total),243166.0
+VOCs,Speciated VOC - Isopropyl alcohol,44772.0
+VOCs,Acetaldehyde,23366.5
+VOCs,Speciated VOC - Ethanol,19232.3
+VOCs,Speciated VOC - Styrene,17485.4
+VOCs,Speciated VOC - Methyl ethyl ketone,7776.2
+VOCs,Speciated VOC - Methyl isobutyl ketone,6897.6
+VOCs,Speciated VOC - Formaldehyde,6713.9
+VOCs,Speciated VOC - Benzene,2710.8
+VOCs,Speciated VOC - n-Hexane,1957.7
+VOCs,Speciated VOC - Toluene,1585.8000000000002
+VOCs,Speciated VOC - Xylene (all isomers),1193.7
+VOCs,"Speciated VOC - 1,2-Dichloroethane",64.6
+VOCs,"Speciated VOC - 1,3-Butadiene",19.9
+VOCs,Hexachlorobenzene,0.0031598579999999
